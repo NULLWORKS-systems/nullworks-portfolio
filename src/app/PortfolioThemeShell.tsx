@@ -8,6 +8,8 @@ const preservedVisualRoutes = [
   "/field-notes",
   "/ciris-proof",
   "/ciris-review",
+  "/learn-it-loud",
+  "/two-minutes-smarter",
 ];
 
 const readableOscilloscopeRoutes = ["/tinkerers"];

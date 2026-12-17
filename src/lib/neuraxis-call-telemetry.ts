@@ -169,6 +169,8 @@ function publicOrigin(requestUrl: string): string {
   return new URL(requestUrl).origin;
 }
 
+function telephoneRetired(): boolean { return true; }
+
 export async function ensureIncomingNumberStatusCallback(requestUrl: string): Promise<{
   ok: boolean;
   configured?: boolean;
@@ -176,6 +178,7 @@ export async function ensureIncomingNumberStatusCallback(requestUrl: string): Pr
   callback?: string;
   error?: string;
 }> {
+  if (telephoneRetired()) return { ok: false, error: "TELEPHONY_RETIRED" };
   const accountSid = process.env.TWILIO_ACCOUNT_SID || "";
   const authToken = process.env.TWILIO_AUTH_TOKEN || "";
   const phoneNumber = normalizePhone(process.env.TWILIO_PHONE_NUMBER || "+19498056990");

@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 
+function telephoneRetired(): boolean { return true; }
+
 export type TwilioForm = Record<string, string>;
 
 export async function readTwilioForm(request: Request): Promise<TwilioForm> {
@@ -148,6 +150,7 @@ export async function lookupCallerName(phone: string): Promise<{
   type?: string;
   error?: string;
 }> {
+  if (telephoneRetired()) return { error: "TELEPHONY_RETIRED" };
   const normalized = normalizePhone(phone);
   const accountSid = process.env.TWILIO_ACCOUNT_SID || "";
   const authToken = process.env.TWILIO_AUTH_TOKEN || "";
@@ -180,6 +183,7 @@ export async function sendTwilioSms(input: {
   body: string;
   statusCallback?: string;
 }): Promise<{ ok: boolean; sid?: string; status?: string; error?: string }> {
+  if (telephoneRetired()) return { ok: false, error: "TELEPHONY_RETIRED" };
   const accountSid = process.env.TWILIO_ACCOUNT_SID || "";
   const authToken = process.env.TWILIO_AUTH_TOKEN || "";
   const messagingServiceSid = process.env.TWILIO_MESSAGING_SERVICE_SID || "";

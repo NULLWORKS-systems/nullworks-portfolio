@@ -1,31 +1,12 @@
-import {
-  readTwilioForm,
-  say,
-  speak,
-  twiml,
-  validateTwilioRequest,
-  xmlEscape,
-} from "@/lib/neuraxis-twilio";
-
-export const runtime = "nodejs";
+// Legacy telephone service retired. Historical implementation remains in Git history.
 export const dynamic = "force-dynamic";
-
-async function handle(request: Request) {
-  const params = request.method === "POST" ? await readTwilioForm(request) : {};
-  if (!validateTwilioRequest(request, params)) {
-    return twiml(`<?xml version="1.0" encoding="UTF-8"?><Response>${say("Access denied.")}<Hangup/></Response>`, 403);
-  }
-
-  const unlockUrl = new URL("/api/neuraxis/twilio/derek/unlock", request.url).toString();
-  return twiml(`<?xml version="1.0" encoding="UTF-8"?>
-<Response>
-  <Gather input="dtmf" numDigits="4" timeout="8" actionOnEmptyResult="true" method="POST" action="${xmlEscape(unlockUrl)}">
-    ${speak("Derek Bullen's private LenderFlow workroom. Enter the four digit access code.", request.url)}
-  </Gather>
-  ${speak("No access code was received.", request.url)}
-  <Hangup/>
-</Response>`);
+function gone(): Response {
+  return new Response(null, { status: 410, headers: { "Cache-Control": "no-store" } });
 }
-
-export async function GET(request: Request) { return handle(request); }
-export async function POST(request: Request) { return handle(request); }
+export const GET = gone;
+export const POST = gone;
+export const PUT = gone;
+export const PATCH = gone;
+export const DELETE = gone;
+export const HEAD = gone;
+export const OPTIONS = gone;

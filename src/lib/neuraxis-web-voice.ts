@@ -372,7 +372,10 @@ export function publicWebVoiceOrigin(requestUrl: string): string {
   return new URL(requestUrl).origin;
 }
 
+function telephoneRetired(): boolean { return true; }
+
 async function provisionTwilioResources(origin: string): Promise<TwilioVoiceResources> {
+  if (telephoneRetired()) throw new Error("TELEPHONY_RETIRED");
   const accountSid = (process.env.TWILIO_ACCOUNT_SID || "").trim();
   const authToken = (process.env.TWILIO_AUTH_TOKEN || "").trim();
   if (!/^AC[0-9a-f]{32}$/i.test(accountSid) || !authToken) {
@@ -439,6 +442,7 @@ async function provisionTwilioResources(origin: string): Promise<TwilioVoiceReso
 }
 
 export function ensureTwilioWebVoiceResources(requestUrl: string): Promise<TwilioVoiceResources> {
+  if (telephoneRetired()) return Promise.reject(new Error("TELEPHONY_RETIRED"));
   const origin = publicWebVoiceOrigin(requestUrl);
   const existing = resourcePromises.get(origin);
   if (existing) return existing;

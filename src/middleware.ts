@@ -35,7 +35,27 @@ function shouldRedirectToCanonical(request: NextRequest): boolean {
   return host.endsWith(".vercel.app") || host.includes("mason-portfolio");
 }
 
+function classify(pathname: string) {
+  let path = pathname;
+  for (let i = 0; i < 3; i++) {
+    try { const decoded = decodeURIComponent(path); if (decoded === path) break; path = decoded; } catch { break; }
+  }
+  path = path.replace(/\\/g, "/").replace(/\/+/g, "/").toLowerCase();
+  const segments: string[] = [];
+  for (const part of path.split("/")) {
+    if (!part || part === ".") continue;
+    if (part === "..") segments.pop(); else segments.push(part);
+  }
+  path = "/" + segments.join("/");
+  const matches = (base: string) => path === base || path.startsWith(base + "/");
+  if (["/api/neuraxis/twilio","/api/neuraxis/voice-web/token","/api/neuraxis/voice-web/sdk","/api/neuraxis/voice-web/twiml","/api/neuraxis/voice-web/fallback"].some(matches)) return 410;
+  if (matches("/api/neuraxis/voice-web/turn")) return 503;
+  return 0;
+}
+
 export function middleware(request: NextRequest) {
+  const retiredStatus = classify(request.nextUrl.pathname);
+  if (retiredStatus) return NextResponse.json({ ok: false, code: retiredStatus === 410 ? "TELEPHONY_RETIRED" : "VOICE_TURN_PAUSED" }, { status: retiredStatus, headers: { "Cache-Control": "no-store" } });
   if (
     request.nextUrl.pathname ===
     "/learn-it-loud/big-ditch-energy-slothers.svg"

@@ -1,12 +1,12 @@
-import { readTwilioForm, say, twiml, validateTwilioRequest } from "@/lib/neuraxis-twilio";
-
-export const runtime = "nodejs";
+// Legacy telephone service retired. Historical implementation remains in Git history.
 export const dynamic = "force-dynamic";
-
-export async function POST(request: Request): Promise<Response> {
-  const params = await readTwilioForm(request);
-  if (!validateTwilioRequest(request, params)) {
-    return twiml(`<?xml version="1.0" encoding="UTF-8"?><Response>${say("Access denied.")}<Hangup/></Response>`, 403);
-  }
-  return twiml(`<?xml version="1.0" encoding="UTF-8"?><Response>${say("The browser voice workroom could not connect. Please use the existing Twilio number as a fallback and remember that carrier charges may apply.")}<Hangup/></Response>`, 503);
+function gone(): Response {
+  return new Response(null, { status: 410, headers: { "Cache-Control": "no-store" } });
 }
+export const GET = gone;
+export const POST = gone;
+export const PUT = gone;
+export const PATCH = gone;
+export const DELETE = gone;
+export const HEAD = gone;
+export const OPTIONS = gone;

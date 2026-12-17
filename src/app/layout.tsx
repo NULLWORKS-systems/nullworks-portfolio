@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import AnvilGhostScroll from "./components/AnvilGhostScroll";
 import PublicQuickNav from "./components/PublicQuickNav";
 import PublicLinkNormalizer from "./components/PublicLinkNormalizer";
@@ -9,8 +8,7 @@ import "./oisa.css";
 import "./landing-fixes.css";
 import "./public-quicknav.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const localFonts = { "--font-geist-sans": "system-ui, sans-serif", "--font-geist-mono": "ui-monospace, monospace" } as React.CSSProperties;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nullworks.systems"),
@@ -33,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className="h-full antialiased" style={localFonts}>
       <body className="min-h-full flex flex-col">
         <AnvilGhostScroll />
         <PublicLinkNormalizer />

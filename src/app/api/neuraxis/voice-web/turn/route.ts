@@ -182,7 +182,10 @@ async function answerQuestion(question: string, context: string): Promise<{ answ
   return { answer: combined, complete: continuation.status !== "incomplete" };
 }
 
+function voiceTurnPaused(): boolean { return true; }
+
 export async function POST(request: Request): Promise<Response> {
+  if (voiceTurnPaused()) return noStoreJson({ ok: false, error: "VOICE_TURN_PAUSED" }, 503);
   if (!sameOrigin(request)) return noStoreJson({ ok: false, error: "Cross-origin access denied." }, 403);
   const session = readWebVoiceSession(request);
   if (!session) return noStoreJson({ ok: false, error: "Secure workroom session required." }, 401);

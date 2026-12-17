@@ -102,14 +102,16 @@ await scenario("Cross-app: non-mutating resource and POST boundary checks", asyn
     assert.equal(response.status(), 200, path);
   }
   const sdk = await page.request.get(base + "/api/neuraxis/voice-web/sdk");
-  assert.equal(sdk.status(), 200);
-  assert.match(await sdk.text(), /function|var|const/);
+  assert.equal(sdk.status(), 410, "retired browser telephone SDK must stay unavailable");
+  assert.match(sdk.headers()["cache-control"] || "", /no-store/i);
+  assert.doesNotMatch(await sdk.text(), /\b(?:function|var|const)\b/);
   const pdf = await page.request.get(base + "/artifact/cc3-1");
   assert.equal(pdf.status(), 200);
   assert.match((await pdf.body()).subarray(0, 8).toString(), /^%PDF-/);
-  for (const path of ["/api/huddle/session", "/api/lenderflow-room/session", "/api/stewart-room/session", "/api/neuraxis/twilio/audit/submit"]) {
+  for (const [path, expected] of [["/api/huddle/session", 405], ["/api/lenderflow-room/session", 503], ["/api/stewart-room/session", 405], ["/api/neuraxis/twilio/audit/submit", 410]]) {
     const response = await page.request.get(base + path);
-    assert.equal(response.status(), 405, path + " GET must not invoke POST");
+    assert.equal(response.status(), expected, path + " GET must not invoke POST");
+    if (expected !== 405) assert.match(response.headers()["cache-control"] || "", /no-store/i);
   }
 });
 await scenario("Cross-app: browser WebCrypto typed-array compatibility", async page => {

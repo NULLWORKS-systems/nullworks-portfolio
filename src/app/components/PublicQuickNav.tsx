@@ -8,7 +8,9 @@ export default function PublicQuickNav() {
   // Private/reviewer, field-operation, and ANVIL creative surfaces must not inherit
   // the corporate conversion/navigation bar. ANVIL owns its own minimal navigation.
   // Tinkerers run/live are dedicated consoles, not corporate pages.
+  // Homepage owns its own commercial navigation.
   if (
+    pathname === '/' ||
     pathname?.startsWith('/pmar') ||
     pathname?.startsWith('/stallworks') ||
     pathname?.startsWith('/review') ||

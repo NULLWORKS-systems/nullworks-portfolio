@@ -34,9 +34,9 @@ export function say(text: string): string {
 }
 
 function stateSecret(): string {
-  return process.env.NEURAXIS_STATE_SECRET
-    || process.env.TWILIO_AUTH_TOKEN
-    || "NULLWORKS-NEURAXIS-LOCAL-STATE";
+  const secret = process.env.NEURAXIS_STATE_SECRET || process.env.TWILIO_AUTH_TOKEN;
+  if (!secret) throw new Error("Server-side state secret is required.");
+  return secret;
 }
 
 function stateKey(): Buffer {
@@ -86,7 +86,7 @@ export function normalizePhone(value: string): string {
 
 export function validateTwilioRequest(request: Request, params: TwilioForm): boolean {
   const authToken = process.env.TWILIO_AUTH_TOKEN || "";
-  if (!authToken) return true;
+  if (!authToken) return false;
   const supplied = request.headers.get("x-twilio-signature") || "";
   if (!supplied) return false;
   const payload = Object.keys(params)

@@ -118,7 +118,7 @@ function applyWebVoiceState(target: URL, state: WebVoiceState): void {
 
 async function handle(request: Request): Promise<Response> {
   const params = request.method === "POST" ? await readTwilioForm(request) : {};
-  if (request.method === "POST" && !validateTwilioRequest(request, params)) {
+  if (!validateTwilioRequest(request, params)) {
     return twiml(`<?xml version="1.0" encoding="UTF-8"?><Response>${say("Access denied.")}<Hangup/></Response>`, 403);
   }
 

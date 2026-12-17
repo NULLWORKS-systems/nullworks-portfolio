@@ -50,7 +50,7 @@ export async function GET(request: Request) {
       headers: {
         "content-type": "audio/mpeg",
         "content-length": String(audio.byteLength),
-        "cache-control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+        "cache-control": "private, no-store",
       },
     });
   } catch (error) {

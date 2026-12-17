@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import WorkroomClient from "./WorkroomClient";
-import GatewayHealth from "./GatewayHealth";
 
 export const metadata: Metadata = {
   title: "PENUMBRA Workroom | NULLWORKS",
-  description: "A NULLWORKS-hosted multi-worker room governed by UMBRA.",
+  description: "Legacy workroom; live execution temporarily unavailable.",
+  robots: { index: false, follow: false },
 };
 
 export default function PenumbraWorkroomPage() {
-  return <><GatewayHealth /><WorkroomClient /></>;
+  return <><section role="status" style={{padding: "16px", border: "1px solid #826c42"}}><strong>Legacy live execution is temporarily disabled.</strong><p>Local workroom history remains available. For approved member access, use the <a href="/penumbra-workroom/shared">authenticated shared workroom</a>.</p></section><WorkroomClient /></>;
 }

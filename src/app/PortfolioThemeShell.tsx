@@ -29,7 +29,7 @@ export default function PortfolioThemeShell({ children }: { children: ReactNode 
   const alreadyOwnsOscilloscope = nativeOscilloscopeRoutes.some((prefix) => matchesPrefix(pathname, prefix));
   const readableScope = readableOscilloscopeRoutes.some((prefix) => matchesPrefix(pathname, prefix));
 
-  if (preserveVisualSystem || alreadyOwnsOscilloscope) {
+  if (pathname === "/" || preserveVisualSystem || alreadyOwnsOscilloscope) {
     return <>{children}</>;
   }
 

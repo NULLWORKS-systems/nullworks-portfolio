@@ -22,6 +22,8 @@ export default function ListeningPage({
   footer,
   coverSrc,
   coverKind,
+  playAllLabel,
+  loopAlbum = false,
 }: {
   title: string;
   eyebrow: string;
@@ -32,6 +34,8 @@ export default function ListeningPage({
   footer?: string;
   coverSrc?: string;
   coverKind?: "square" | "poster";
+  playAllLabel?: string;
+  loopAlbum?: boolean;
 }) {
   const [active, setActive] = useState<number | null>(null);
   const [albumMode, setAlbumMode] = useState(false);
@@ -63,11 +67,22 @@ export default function ListeningPage({
         a.play();
         setActive(i + 1);
       }
-    } else if (i === tracks.length - 1) {
-      setAlbumMode(false);
-      setActive(null);
+    } else if (albumMode && i === tracks.length - 1) {
+      if (loopAlbum) {
+        const a = refs.current[0];
+        if (a) {
+          a.currentTime = 0;
+          a.play();
+          setActive(0);
+        }
+      } else {
+        setAlbumMode(false);
+        setActive(null);
+      }
     }
   };
+
+  const label = playAllLabel || (albumMode ? "PLAYING ALBUM IN ORDER" : "PLAY ALL IN ORDER");
 
   return (
     <section
@@ -120,7 +135,7 @@ export default function ListeningPage({
               cursor: "pointer",
             }}
           >
-            ▶ {albumMode ? "PLAYING ALBUM IN ORDER" : "PLAY ALL IN ORDER"}
+            ▶ {albumMode ? (playAllLabel || "PLAYING ALBUM IN ORDER") : label}
           </button>
         </header>
         <div style={{ display: "grid", gap: 16, marginTop: 18 }}>

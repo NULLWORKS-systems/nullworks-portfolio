@@ -47,6 +47,8 @@ export default function Page() {
         coverKind="poster"
         tracks={tracks}
         footer="BIS NÄCHSTES JAHR. // NULLWORKS // ANVIL // CARNIFICINA"
+        playAllLabel="DAS LEIDEN BEGINNT"
+        loopAlbum={true}
       />
     </AnvilShell>
   );

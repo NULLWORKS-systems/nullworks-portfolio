@@ -8,7 +8,7 @@ export default function PublicQuickNav() {
   // Private/reviewer, field-operation, and ANVIL creative surfaces must not inherit
   // the corporate conversion/navigation bar. ANVIL owns its own minimal navigation.
   // Tinkerers run/live are dedicated consoles, not corporate pages.
-  // Homepage owns its own commercial navigation.
+  // Homepage and blueprint pages own their own commercial navigation.
   if (
     pathname === '/' ||
     pathname?.startsWith('/pmar') ||
@@ -23,11 +23,12 @@ export default function PublicQuickNav() {
 
   return (
     <nav className="nw-public-quicknav print:hidden" aria-label="NULLWORKS corporate navigation">
-      <a href="/architecture">Architecture</a>
-      <a href="/products">Systems</a>
-      <a href="/proof">Proof</a>
+      <a href="/capabilities">Capabilities</a>
+      <a href="/products">Products</a>
+      <a href="/evidence">Evidence</a>
       <a href="/research">Research</a>
       <a href="/company">Company</a>
+      <a href="/contact">Contact</a>
     </nav>
   );
 }

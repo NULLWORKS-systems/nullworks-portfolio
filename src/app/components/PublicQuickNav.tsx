@@ -2,15 +2,29 @@
 
 import { usePathname } from 'next/navigation';
 
+const blueprintRoutes = [
+  '/',
+  '/capabilities',
+  '/products',
+  '/evidence',
+  '/research',
+  '/company',
+  '/contact',
+];
+
+function matchesPrefix(pathname: string, prefix: string) {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
 export default function PublicQuickNav() {
   const pathname = usePathname();
 
   // Private/reviewer, field-operation, and ANVIL creative surfaces must not inherit
   // the corporate conversion/navigation bar. ANVIL owns its own minimal navigation.
   // Tinkerers run/live are dedicated consoles, not corporate pages.
-  // Homepage and blueprint pages own their own commercial navigation.
+  // Blueprint pages own their own commercial navigation.
   if (
-    pathname === '/' ||
+    blueprintRoutes.some((prefix) => matchesPrefix(pathname || '', prefix)) ||
     pathname?.startsWith('/pmar') ||
     pathname?.startsWith('/stallworks') ||
     pathname?.startsWith('/review') ||

@@ -19,17 +19,29 @@ const nativeOscilloscopeRoutes = [
   "/receipt-wallet",
 ];
 
+// Blueprint design system pages own their own background and theme.
+const blueprintRoutes = [
+  "/",
+  "/capabilities",
+  "/products",
+  "/evidence",
+  "/research",
+  "/company",
+  "/contact",
+];
+
 function matchesPrefix(pathname: string, prefix: string) {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
 export default function PortfolioThemeShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isBlueprint = blueprintRoutes.some((prefix) => matchesPrefix(pathname, prefix));
   const preserveVisualSystem = preservedVisualRoutes.some((prefix) => matchesPrefix(pathname, prefix));
   const alreadyOwnsOscilloscope = nativeOscilloscopeRoutes.some((prefix) => matchesPrefix(pathname, prefix));
   const readableScope = readableOscilloscopeRoutes.some((prefix) => matchesPrefix(pathname, prefix));
 
-  if (pathname === "/" || preserveVisualSystem || alreadyOwnsOscilloscope) {
+  if (isBlueprint || preserveVisualSystem || alreadyOwnsOscilloscope) {
     return <>{children}</>;
   }
 

@@ -2,8 +2,8 @@
 import {useEffect,useState} from "react";
 import s from "./blueprint.module.css";
 type Theme="system"|"light"|"dark";
-const links=[["Capabilities","/architecture"],["Systems","/products"],["Evidence","/proof"],["Research","/research"],["Company","/company"]];
-const cards=[["01","Intelligent systems","Governed AI workflows and bounded execution.","/architecture"],["02","Operational assurance","Evidence, verification and recovery paths.","/proof"],["03","Systems integration","Connect tools, applications and operational workflows.","/products"],["04","Applied research","Explore emerging systems and engineering questions.","/research"]];
+const links=[["Capabilities","/capabilities"],["Products","/products"],["Evidence","/evidence"],["Research","/research"],["Company","/company"],["Contact","/contact"]];
+const cards=[["01","Intelligent systems","Governed AI workflows and bounded execution.","/capabilities"],["02","Operational assurance","Evidence, verification and recovery paths.","/evidence"],["03","Systems integration","Connect tools, applications and operational workflows.","/products"],["04","Applied research","Explore emerging systems and engineering questions.","/research"]];
 export default function BlueprintHome(){
 const [theme,setTheme]=useState<Theme>("system");
 useEffect(()=>{try{const t=localStorage.getItem("nw-blueprint-theme");if(t==="light"||t==="dark"||t==="system")setTheme(t);}catch{}},[]);

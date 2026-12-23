@@ -130,6 +130,7 @@ function metadataFlags(p){if(!obj(p))return [];return [...new Set(scan(JSON.stri
 let packet=null, decisions=[], editing=new Set(), drafts=new Map(), selected=new Set(), pendingEncrypted=null, mergeState=null, repairState=null;
 function resetAck(){invalidateRecap();$('ack').checked=false;message('exportStatus','');$('pass').value='';$('confirmPass').value=''}
 function loadPacket(p){
+ $('includeMetadata').checked=false;
  if(!obj(p)||!Array.isArray(p.entries))throw Error('Packet must be an object with an entries list. Correct the JSON and try again.');
  if(p.entries.length>500)throw Error('Maximum 500 entries. Split this packet first.');
  packet=p;decisions=p.entries.map(()=> 'pending');editing.clear();drafts.clear();metaDirty=false;rawDirty=false;selected=new Set(CATS);mergeState=null;repairState=null;pendingEncrypted=null;

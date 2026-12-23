@@ -113,7 +113,7 @@ $('confirmShare').onclick=async()=>{
    return
   }
   const w=window.open('','_blank');if(!w){status('Allow a print window or copy the restore text.');return}
-  const pre=w.document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.textContent=text;w.document.body.append(pre);w.focus();w.print()
+  const pre=w.document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.textContent=raw;w.document.body.append(pre);w.focus();w.print()
  }catch(e){if(e.name!=='AbortError')status(e.message)}
 };
 $('backup').onclick=()=>copy(EXTRACT);

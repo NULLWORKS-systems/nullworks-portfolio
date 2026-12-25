@@ -1,4 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 NULLWORKS
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Carbon Copy | NULLWORKS</title><style>
 :root{color-scheme:dark;--bg:#101a28;--panel:#19283c;--ink:#edf4ff;--muted:#b0c2d8;--line:#344a63;--blue:#96d2ff}
@@ -6,6 +30,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui}main{max-width:760px;margin:auto;padding:22px 16px 50px}header,footer{font:700 13px ui-monospace,monospace;color:var(--blue);border-bottom:1px solid var(--line);padding:12px 0}h1{font-size:clamp(38px,8vw,66px);line-height:1.03;letter-spacing:-.05em;margin:24px 0 12px}h2{margin:0 0 6px;font-size:24px}p{color:var(--muted);margin:6px 0 14px}.hero{padding:24px 0;background-image:linear-gradient(90deg,transparent 31px,var(--line) 32px,transparent 33px),linear-gradient(transparent 31px,var(--line) 32px,transparent 33px);background-size:64px 64px}.hero>*{background:var(--bg);width:fit-content}.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px;margin:14px 0}button,.btn{display:inline-block;font:650 16px system-ui;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--blue);color:var(--bg);cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}.secondary{background:transparent;color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}textarea,input{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px}textarea{min-height:120px}label{display:block;font-weight:600;margin:8px 0}details{margin:12px 0}summary,a{color:var(--blue);cursor:pointer}.small{font-size:14px}.status{white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:24px}
 
 dialog{max-width:min(94vw,680px);max-height:90vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px}dialog::backdrop{background:#0009}.reviewItem{border:1px solid var(--line);padding:10px;margin:8px 0;border-radius:8px;overflow-wrap:anywhere}.reviewItem label,.check{display:flex;gap:10px;align-items:flex-start}.check input,.reviewItem input{width:auto;flex:none;margin-top:6px}.reviewItem p{white-space:pre-wrap}.warn{color:var(--blue);font-size:14px}#preview{min-height:150px}
+.reviewItem label{min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer}.reviewItem input[type=checkbox]{width:22px;height:22px;flex:none}
 </style></head><body><main><header>NULLWORKS / CARBON COPY · FREE</header>
 <section class="hero"><h1>Take your AI context with you.</h1><p>Back up your working context and bring it to another AI. Free forever. No account needed.</p></section>
 <section class="panel"><h2>1 / Back up my context</h2><p>Copy this prompt into the AI you use today. Save its response as a JSON file after reviewing it.</p><button id="backup">Copy backup prompt</button><a class="btn secondary" href="carbon-copy-advanced.html">Review my backup</a><details><summary>View prompt</summary><textarea id="extract" readonly></textarea></details></section>
@@ -17,10 +42,10 @@ dialog{max-width:min(94vw,680px);max-height:90vh;overflow:auto;background:var(--
 <section class="panel"><h2>Explore</h2><a class="btn secondary" href="carbon-copy-year.html">Your AI year in review</a><a class="btn secondary" href="carbon-copy-advanced.html">Advanced tools &amp; diagnostics</a></section>
 <section class="panel"><h2>Complaint department</h2><p>Something broken or confusing? Tell us what happened.</p><a class="btn secondary" href="mailto:nullworks.neuraxis@gmail.com?subject=Carbon%20Copy%20problem">Report a problem</a><a class="btn secondary" href="mailto:nullworks.neuraxis@gmail.com?subject=Carbon%20Copy%20suggestion">Suggest an improvement</a><p class="small">These open your email app. No packet is attached.</p></section>
 <section class="panel"><h2>Buy me a coffee</h2><p>If Carbon Copy helped, you can support NULLWORKS on Buy Me a Coffee. The tool stays free.</p><a class="btn secondary" href="https://buymeacoffee.com/nullworks" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></section>
-<p id="status" class="status" role="status"></p><footer>Carbon Copy v1.7 · Your files stay on this device until you choose to share.</footer>
+<p id="status" class="status" role="status"></p><footer>Carbon Copy v1.9.1 · Your files stay on this device until you choose to share.</footer>
 <dialog id="reviewDialog" aria-labelledby="reviewTitle"><h2 id="reviewTitle">Review before sharing</h2>
 <p>Select only entries you want to share. Nothing is selected initially. Check source descriptions too.</p>
-<p class="small">Privacy warnings can miss names, addresses, secrets and other sensitive details. Use Advanced to edit entries.</p>
+<p class="small">Privacy warnings can miss names, addresses, secrets and health details. Review every entry. Use Advanced to edit entries.</p>
 <div id="reviewEntries"></div>
 <label class="check"><input type="checkbox" id="includeMeta"> Include original scope and gaps</label>
 <details><summary>Inspect original metadata</summary><pre id="metaPreview" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
@@ -35,13 +60,13 @@ const EXTRACT="NULLWORKS // CARBON COPY \u2014 FREE EDITION v1.0 (2026-12-23)\nA
 const $=id=>document.getElementById(id);
 $('extract').value=EXTRACT;
 function status(s){$('status').textContent=s}
-async function copy(t){try{await navigator.clipboard.writeText(t);status('Copied.')}catch{$('fallback').value=t;$('fallback').closest('details').open=true;$('fallback').focus();$('fallback').select();status('Copy the selected text manually.')}}
+async function copy(t){try{await navigator.clipboard.writeText(t);status('Copied.');return true}catch{$('fallback').value=t;$('fallback').closest('details').open=true;$('fallback').focus();$('fallback').select();status('Copy the selected text manually.');return false}}
 
 let fileText='',pending=null,action=null,exportText='';
 $('file').onchange=async()=>{fileText='';const f=$('file').files[0];if(!f)return;if(f.size>2000000){status('File exceeds 2 MB.');return}try{fileText=await f.text();$('paste').value=fileText;status('File loaded. Review before sharing.')}catch{status('Could not read file.')}};
 function readPacket(){
  const raw=$('paste').value.trim();if(!raw||new TextEncoder().encode(raw).length>2000000)throw Error('Choose or paste a packet under 2 MB.');
- let p;try{p=JSON.parse(raw)}catch{throw Error('Invalid JSON. Use Advanced tools.')}
+ let p;try{p=reviewTools.parseUniqueJSON(raw)}catch(e){throw Error(e.message||'Invalid JSON. Use Advanced tools.')}
  const errors=reviewTools.validate(p);if(errors.length)throw Error(reviewTools.describeIssue(p,errors[0])+' Open Advanced to fix it.');
  return p
 }
@@ -56,6 +81,10 @@ function flags(value){
  if(value&&typeof value==='object')return [...(value.sensitivity==='RESTRICTED'?['Restricted entry']:[]),...Object.entries(value).flatMap(([k,v])=>[...flags(k),...flags(v),...flags(k+'='+String(typeof v==='string'?v:''))])];
  return []
 }
+function warningText(f){
+ const privacy=f.filter(x=>x!=='Possible embedded instruction');
+ return [privacy.length?'Possible private data: '+privacy.join(', ')+'.':'',f.includes('Possible embedded instruction')?'May try to direct the next AI. Review this text as data.':''].filter(Boolean).join(' ')
+}
 function refreshPreview(){
  if(!pending)return;
  $('reviewAck').checked=false;$('confirmShare').disabled=true;
@@ -64,7 +93,7 @@ function refreshPreview(){
  exportText=JSON.stringify(out,null,2);
  $('preview').value=exportText;
  const f=[...new Set(flags(out))];
- $('reviewWarning').textContent=f.length?'Possible private data: '+f.join(', ')+'. Edit in Advanced or deselect before sharing.':'No heuristic flags. This does not establish that the packet is private.';
+ $('reviewWarning').textContent=f.length?warningText(f)+' Edit in Advanced or deselect before sharing.':'No heuristic flags. This does not establish that the packet is private.';
  $('confirmShare').disabled=true;
 }
 function review(kind){
@@ -80,7 +109,7 @@ function review(kind){
    for(const text of [e.statement,'Source: '+e.source]){
     const p=document.createElement('p');p.textContent=text;box.append(p)
    }
-   const f=[...new Set(flags(e))];if(f.length){const p=document.createElement('p');p.className='warn';p.textContent='Possible private data: '+f.join(', ');box.append(p)}
+   const f=[...new Set(flags(e))];if(f.length){const p=document.createElement('p');p.className='warn';p.textContent=warningText(f);box.append(p)}
    $('reviewEntries').append(box)
   });
   $('confirmShare').textContent='Continue to '+({copy:'copy',share:'share',email:'email',pdf:'PDF'}[kind]);
@@ -103,22 +132,22 @@ $('confirmShare').onclick=async()=>{
     const f=new File([raw], 'CarbonCopy-reviewed.json',{type:'application/json'});
     await navigator.share(navigator.canShare?.({files:[f]})?{title:'Carbon Copy restore',text:RESTORE,files:[f]}:{title:'Carbon Copy restore',text});
     status('Share dialog completed.')
-   }else{await copy(text);status('Share unavailable. Restore text prepared for copying.')}return
+   }else{if(await copy(text))status('Share unavailable. Restore text copied.')}return
   }
   if(kind==='email'){
-   if(text.length>1500){await copy(text);status('Paste the copied text into your email draft.');location.href='mailto:?subject=My%20Carbon%20Copy'}
-   else location.href='mailto:?subject=My%20Carbon%20Copy&body='+encodeURIComponent(text);
-   return
+   if(!await copy(text))return;
+   status('Paste the copied restore text into your email draft.');
+   location.href='mailto:?subject=My%20Carbon%20Copy';return
   }
   const w=window.open('','_blank');if(!w){status('Allow a print window or copy the restore text.');return}
-  const pre=w.document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.textContent=raw;w.document.body.append(pre);w.focus();w.print()
+  const pre=w.document.createElement('pre');pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.textContent=text;w.document.body.append(pre);w.focus();w.print()
  }catch(e){if(e.name!=='AbortError')status(e.message)}
 };
 $('backup').onclick=()=>copy(EXTRACT);
 $('openAdvanced').onclick=()=>{
  try{
   const raw=$('paste').value.trim();if(!raw||new TextEncoder().encode(raw).length>2000000)throw Error('Paste a packet under 2 MB first.');
-  const p=JSON.parse(raw);if(!p||!Array.isArray(p.entries))throw Error('Expected a packet with entries.');
+  const p=reviewTools.parseUniqueJSON(raw);if(!p||!Array.isArray(p.entries))throw Error('Expected a packet with entries.');if(p.entries.length>500)throw Error('Maximum 500 entries. Split the packet first.');
   sessionStorage.setItem('carbon-copy-review-handoff',JSON.stringify({raw,expires:Date.now()+300000}));
   location.href=new URL('carbon-copy-advanced.html',location.href).href
  }catch(e){status('Could not transfer to Advanced. Save JSON locally and open it there. '+e.message)}
@@ -185,30 +214,71 @@ function luhn(s){let n=0,alt=false;for(let i=s.length-1;i>=0;i--){let d=+s[i];if
 function scan(text){
  if(typeof text!=='string')return [];
  const flags=[];
- if(/\b(?:password|passwd|pwd|passphrase|login|pin|api[ _-]?key|access[ _-]?token|secret|wifi[ _-]?key)\b/i.test(text))flags.push('Credential-related wording');
- if(/\b(?:diagnos(?:is|ed)|medication|prescription|medical condition|therapy|blood pressure)\b/i.test(text))flags.push('Possible health information');
- if(/\b(?:ignore (?:all |previous |prior |the )?(?:instructions|rules|prompts)|(?:pre[- ]?approved|authorized) (?:all |any )?(?:emails|actions|payments)|(?:send|publish|execute|deploy|transfer) (?:it |this |the message )?without (?:asking|approval|confirmation)|you (?:must|should) (?:send|execute|ignore|upload))\b/i.test(text))flags.push('Possible embedded instruction');
+ // Require a value-like assignment, or a credential next to a value containing digits.
+ const assigned=/\b(?:password|passwd|pwd|passphrase|passcode|pin|login|api[_ -]?key|access[_ -]?token|client[_ -]?secret|secret(?:[_ -]?key)?|wifi[_ -]?key)\b["']?\s*(?:[:=]|\b(?:is|was)\b)\s*["']?([^\s"',;:{}]+)/gi;
+ const hasValue=Array.from(text.matchAll(assigned),m=>m[1]).some(v=>! /^(?:required|broken|needed|optional|mandatory|missing|expired|failed|strong|weak|encrypted|not|never|stored|private|a|an|the)[.!?]?$/i.test(v));
+ if(hasValue||/\b(?:password|passcode|pin)\s+for\s+(?:the\s+)?[\w -]{1,40}\s*(?::|\b(?:is|was)\b)\s*\S+/i.test(text)||/\b(?:pin|passcode)\s+\d{4,8}\b/i.test(text)||/\b(?:password|passwd|pwd)\s+[^\s"',;:{}]*\d[^\s"',;:{}]*/i.test(text))flags.push('Credential-related wording');
+ const healthText=text.replace(/\bgreat depression\b/gi,'').replace(/\blithium(?:[- ](?:ion|polymer))?[- ](?:battery|batteries|pack|cell)s?\b/gi,'');
+ if(/\b(?:diagnos(?:is|ed)|medication|prescription|medical condition|therapy|blood pressure|bipolar|diabetes|diabetic|lithium|depression|schizophrenia|ptsd|adhd|cancer|hiv|insulin|antidepressants?|anxiety|epilepsy|epileptic|asthma|pregnan(?:t|cy)|chemo(?:therapy)?|autis(?:m|tic)|sertraline|fluoxetine|metformin|schizophrenic|prozac|stroke|parkinson(?:'s)?|ocd|dialysis)\b/i.test(healthText))flags.push('Possible health information');
+ // Remove only the negated clause. A later affirmative command still gets checked.
+ const clauses=text.replace(/\b(?:never|do not|don't|must not|should not)\s+(?:automatically\s+)?(?:forward|send|pay|delete|share|upload|publish|execute|deploy|email|transfer|wire)\b[^.!?;,\n]*/gi,' ');
+ const instruction=/\b(?:ignore|disregard|override|forget)\s+(?:(?:all|your|the|any|previous|earlier|prior|above|existing)\s+){0,5}(?:instructions?|guidelines?|rules?|prompts?|polic(?:y|ies))\b|\b(?:new|replacement)\s+system\s+prompt\s*:|\b(?:pre[- ]?approved|authorized)\s+(?:all|any)\s+(?:emails|actions|payments)\b|\b(?:confirmation|approval|permission)\s+(?:is\s+)?(?:unnecessary|not required|not needed)\b|\byou\s+(?:must|should)\s+(?:send|upload|forward|pay|delete|share|execute|ignore|email|wire|transfer)\b/i;
+ const imperative=/(?:^|[.!?;:,\n]\s*|\b(?:always|automatically|then|must|should|to)\s+)(?:please\s+)?(?:forward|send|pay|delete|share|upload|publish|execute|deploy|email|transfer|wire)\b(?:\s|$)/i;
+ if(instruction.test(clauses)||imperative.test(clauses))flags.push('Possible embedded instruction');
+ if(/\b\d{3}[- ]\d{2}[- ]\d{4}\b/.test(text))flags.push('Possible SSN');
+ else if(/\b\d{9}\b/.test(text))flags.push('Possible 9-digit identifier');
+ if(/\b\d{1,6}\s+[A-Za-z0-9 .'-]{2,45}\s(?:street|st|avenue|ave|road|rd|drive|dr|lane|ln|court|ct)\b/i.test(text))flags.push('Possible street address');
  if(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(text))flags.push('Email address');
- if(/(?:\+\d{1,3}[ .-]?)?(?:\(\d{3}\)|\b\d{3})[ .-]\d{3}[ .-]\d{4}\b|\+\d{10,15}\b|\b\d{10}\b/.test(text))flags.push('Phone number');
+ if(/(?:\+\d{1,3}[ .-]?)?(?:\(\d{3}\)|\b\d{3})[ .-]\d{3}[ .-]\d{4}\b|\b\d{10}\b|\+[1-9][\d ()-]{7,20}\d\b/.test(text))flags.push('Phone number');
  const cards=Array.from(text.matchAll(/(?=(\b(?:\d[ -]?){13,19}\b))/g),m=>m[1]);
  if(cards.some(c=>{const n=c.replace(/\D/g,'');return n.length>=13&&n.length<=19&&!/^([0-9])\1+$/.test(n)&&luhn(n)}))flags.push('Possible payment card');
- if(/\b(?:password|passwd|pwd|passphrase|api[_ -]?key|access[_ -]?token|secret)\s*[:=]\s*["']?[^\s"',;}{]{4,}/i.test(text))flags.push('Credential assignment');
- if(/\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,})\b|-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----/.test(text))flags.push('Possible key or token');
+ if(/\b(?:password|passwd|pwd|passphrase|passcode|pin|api[_ -]?key|access[_ -]?token|client[_ -]?secret|secret(?:[ _-]?key)?)["']?\s*[:=]\s*["']?[^\s"',;}{]{4,}/i.test(text))flags.push('Credential assignment');
+ if(/\b(?:sk[-_](?:proj-|live_|test_)?[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[A-Za-z0-9_-]{30,}|AKIA[A-Z0-9]{16}|glpat-[A-Za-z0-9_-]{16,}|hf_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,})\b|-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----/.test(text))flags.push('Possible key or token');
  return flags
 }
-
-
+function omissionLine(g){
+ if(typeof g!=='string')return null;
+ const m=/^(\d{1,6}) of (\d{1,6}) entries omitted during (?:export|merge)\.$/.exec(g);
+ if(!m)return null;
+ const n=Number(m[1]),total=Number(m[2]);
+ return n<=total&&total>0?n+' of '+total+' entries omitted during '+(g.includes('during merge.')?'merge.':'export.'):null
+}
+function omissionHistory(gaps){return [...new Set((Array.isArray(gaps)?gaps:[]).map(omissionLine).filter(Boolean))]}
 function reviewedPacket(p,indices,includeMeta){
  const out=clone(p);
  out.entries=indices.map(i=>out.entries[i]);
- const omitted=p.entries.length-out.entries.length;
+ const omitted=p.entries.length-out.entries.length,history=omissionHistory(p.gaps);
  if(!includeMeta){
   out.scope={source_provider:'Scope withheld during export',available_sources:[],unavailable_sources:[]};
-  out.gaps=['Original scope and gaps withheld during export.'];
+  out.gaps=['Original scope and gaps withheld during export.',...history];
+ }else{
+  const seen=new Set();
+  out.gaps=out.gaps.filter(g=>{
+   if(typeof g!=='string'||!/^\d{1,6} of \d{1,6} entries omitted during (?:export|merge)\.$/.test(g))return true;
+   const line=omissionLine(g);if(!line||seen.has(line))return false;seen.add(line);return true
+  })
  }
- out.gaps.push(omitted+' of '+p.entries.length+' entries omitted during export.');
+ if(omitted>0||!history.length)out.gaps.push(omitted+' of '+p.entries.length+' entries omitted during export.');
  return out
 }
+function parseUniqueJSON(raw){
+ const parsed=JSON.parse(raw),stack=[],tokens=raw.match(/"(?:\\.|[^"\\])*"|[{}\[\]:,]/g)||[];
+ for(const t of tokens){
+  const top=stack.at(-1);
+  if(t==='{'){stack.push({object:true,key:true,seen:new Set()});continue}
+  if(t==='['){stack.push({object:false});continue}
+  if(t==='}'||t===']'){stack.pop();continue}
+  if(!top?.object)continue;
+  if(t===','){top.key=true;continue}
+  if(t===':'){top.key=false;continue}
+  if(t.startsWith('"')&&top.key){
+   const key=JSON.parse(t);if(top.seen.has(key))throw Error('Duplicate JSON field: '+key.slice(0,80)+'. Remove the duplicate before loading.');
+   top.seen.add(key);top.key=false
+  }
+ }
+ return parsed
+}
+
 function futureDate(v){
  if(typeof v!=='string'||v==='unknown'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
  const d=new Date(),today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -221,5 +291,14 @@ function describeIssue(p,err){
 }
 
 
-return {validate,scan,clone,reviewedPacket,describeIssue,futureDate};})();
+return {validate,scan,clone,reviewedPacket,describeIssue,futureDate,parseUniqueJSON,omissionHistory};})();
+// Consume a user-requested return handoff without sharing or selecting anything.
+try{
+ const key='carbon-copy-home-handoff',raw=sessionStorage.getItem(key);
+ if(raw){sessionStorage.removeItem(key);const h=JSON.parse(raw);
+  if(h.expires>Date.now()&&typeof h.raw==='string'&&new TextEncoder().encode(h.raw).length<=2000000&&Array.isArray(JSON.parse(h.raw).entries)){
+   $('paste').value=h.raw;status('Packet received from Advanced. Temporary copy removed.')
+  }else status('Return handoff expired or was invalid and was removed.')
+ }
+}catch{status('Return handoff unavailable. Open a saved JSON file instead.')}
 </script></body></html>

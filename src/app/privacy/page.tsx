@@ -1,6 +1,6 @@
 export const metadata = {
   title: "NULLWORKS Privacy Policy",
-  description: "Privacy policy for NULLWORKS informational SMS alert services.",
+  description: "Privacy policy for NULLWORKS SMS alerts and commercial services.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -43,6 +43,11 @@ export default function PrivacyPolicyPage() {
         You may withdraw SMS consent at any time by replying <strong>STOP</strong>. You may request correction or deletion of information by contacting us, subject to records we must retain for legal, security, or compliance purposes.
       </p>
 
+      <h2>Commercial services and website inquiries</h2>
+      <p>Updated December 30, 2026. For consulting and assurance services, NULLWORKS LLC may process contact and business details, scheduling information, invoices, payment status, and project materials supplied under an agreed scope. We use these to respond to inquiries, deliver services, administer billing, maintain security and meet legal obligations.</p>
+      <p>Scheduling and payment services may be provided by Calendly and Stripe under their respective privacy policies. Payments are handled through Stripe-hosted pages; do not send card details or credentials to us by email. AI-assisted evaluation may involve approved AI providers; project data handling, permitted providers and retention requirements must be agreed before sensitive materials are supplied. Do not send confidential or regulated materials in initial inquiries.</p>
+      <p>Commercial information may be shared with service providers as necessary for agreed services or legal obligations. Customers may request access, correction or deletion using the contact below, subject to applicable retention obligations. The SMS-specific protections above remain unchanged.</p>
+      <p>See our <a href="/terms">commercial service terms</a>.</p>
       <h2>Contact</h2>
       <p>
         Questions or requests may be sent to <a href="mailto:NULLWORKS.Neuraxis@gmail.com">NULLWORKS.Neuraxis@gmail.com</a>.
